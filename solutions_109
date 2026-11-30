@@ -32,3 +32,17 @@ def is_ascending(items):
         if items[i] <= items[i-1]:
             return False
     return True 
+
+def riffle(items, out = True):
+    middle = len(items)//2
+    first_half = items[:middle]
+    second_half = items[middle:]
+    result = []
+    for i in range(middle):
+        if out = True:
+            result.append(first_half[i])
+            result.append(second_half[i])
+        else:
+            result.append(second_half[i])
+            result.append(first_half[i])
+    return result
