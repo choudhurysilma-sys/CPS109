@@ -56,3 +56,30 @@ def only_odd_integers(n):
             return False 
         n = n // 10 
     return True 
+
+
+def is_cyclops(n):
+    if n == 0:
+        return True 
+    remaining = n
+    length = 0
+    while remaining > 0: 
+        length = length + 1
+        remaining = remaining // 10
+    if length % 2 == 0:
+        return False 
+    remaining = n
+    for i in range(length // 2):
+        remaining = remaining // 10
+    middle = remaining % 10
+    if middle != 0:
+        return False 
+    remaining = n 
+    position = 0 
+    while remaining > 0:
+        digit = remaining % 10
+        if digit == 0 and position != length // 2:
+            return False 
+        remaining = remaining // 10
+        position = position + 1
+    return True
