@@ -25,3 +25,10 @@ def ryerson_letter_grade(pct):
         return "D-"
     else:
         return "F"
+
+
+def is_ascending(items):
+    for i in range (1, len(items)):
+        if items[i] <= items[i-1]:
+            return False
+    return True 
