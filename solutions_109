@@ -83,3 +83,10 @@ def is_cyclops(n):
         remaining = remaining // 10
         position = position + 1
     return True
+
+
+def domino_cycle(tiles):
+    for i in range(len(tiles)):
+        if tiles[i][0] != tiles[(i+1) % len(tiles)][0]
+            return False
+    return True
