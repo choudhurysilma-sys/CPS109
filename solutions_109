@@ -109,3 +109,15 @@ def colour_trio(colours):
                     new_trio = "r"
         colours = new_trio
     return colours
+
+def count_denominators(items):
+    if not items:
+        return 0
+    denominators = 1
+    largest_num = items[-1]
+    for i in range(len(items)-2, -1, -1):
+        n = items[i]
+        if n > largest_num:
+            denominators = denominators + 1
+            largest_num = n
+    return denominators
