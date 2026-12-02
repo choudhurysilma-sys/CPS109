@@ -133,3 +133,14 @@ def extract_increasing(digits):
             new = 0
     return result
     
+def words_with_letters(words, letters):
+    result = []
+    for i in words:
+        position = -1
+        for j in letters:
+            position = i.find(j,position+1, len(i))
+            if position==-1:
+                break 
+        else:
+            result.append(i)
+    return result
