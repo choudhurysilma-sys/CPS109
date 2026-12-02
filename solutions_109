@@ -144,3 +144,10 @@ def words_with_letters(words, letters):
         else:
             result.append(i)
     return result
+def give_change(amount, coins):
+    result = []
+    for coin in coins: 
+        while amount >= coin: 
+            result.append(coin)
+            amount = amount - coin
+    return result
