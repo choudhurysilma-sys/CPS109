@@ -121,3 +121,15 @@ def count_denominators(items):
             denominators = denominators + 1
             largest_num = n
     return denominators
+def extract_increasing(digits):
+    result = []
+    old = None
+    new = 0
+    for d in digits: 
+        new = new * 10 + int(d)
+        if old is None or new > old:
+            result.append(new)
+            old = new
+            new = 0
+    return result
+    
