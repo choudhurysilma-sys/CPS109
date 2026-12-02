@@ -90,3 +90,22 @@ def domino_cycle(tiles):
         if tiles[i][0] != tiles[(i+1) % len(tiles)][0]
             return False
     return True
+
+
+def colour_trio(colours):
+    while len(colours) > 1:
+        new_trio = ""
+        for i in range(len(colours)-1):
+            first = colours[i]
+            second = colours[i+1]
+            if first == second:
+                new_trio = new_trio + first
+            else:
+                if (first == "r" and second == "y") or (first == "y" and second = "r"):
+                    new_trio = new_trio + "b"
+                elif (first == "r" and second == "b") or (first == "b" and second == "r"):
+                    new_trio = new_trio + "y"
+                elif (first == "y" and second == "b") or (first == "b" and second == "y"):
+                    new_trio = "r"
+        colours = new_trio
+    return colours
