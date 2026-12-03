@@ -151,3 +151,12 @@ def give_change(amount, coins):
             result.append(coin)
             amount = amount - coin
     return result
+def safe_squares_rooks (n, rooks):
+    unsafe_rows = set()
+    unsafe_cols = set()
+    for row, column in rooks:
+        unsafe_rows.add(row)
+        unsafe_cols.add(column)
+    safe_rows = n - len(unsafe_rows)
+    safe_cols = n - len(unsafe_cols)
+    return safe_rows * safe_cols
