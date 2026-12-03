@@ -157,3 +157,18 @@ def safe_squares_rooks (n, rooks):
     safe_rows = n - len(unsafe_rows)
     safe_cols = n - len(unsafe_cols)
     return safe_rows * safe_cols
+
+def words_with_given_shape(words, shape):
+    result = []
+    for word in words:
+        if len(word) != len(shape)+1:
+            continue
+        for i in range(len(word)-1):
+            if shape[i] == 1 and word[i+1] <= word[i]:
+                break 
+            if shape[i] == 0 and word[i+1] != word[i]:
+                break
+            if shape[i] == -1 and word[i+1] >= word[i]:
+        else:
+            result.append(word)
+    return result
