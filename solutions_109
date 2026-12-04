@@ -233,3 +233,22 @@ def can_balance(items):
         if left == right: 
             return fulcrum 
     return -1
+
+def josephus(n, k):
+    people = []
+    for i in range(1, n+1):
+        people.append(i)
+   
+    eliminated = []
+    position = 0
+   
+    while len(people) > 0:
+        for i in range(k-1): 
+            position += 1
+            
+            p = people.pop(position)
+            eliminated.append(p)
+            
+            if position == len(people):
+                position == 0
+    return eliminated
