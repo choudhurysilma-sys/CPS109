@@ -252,3 +252,11 @@ def josephus(n, k):
             if position == len(people):
                 position == 0
     return eliminated
+
+def group_and_skip(n, out, ins):
+    result = []
+    remaining = n % out
+    result.append(remaining)
+    groups = n // out
+    n = groups * ins
+    return result
