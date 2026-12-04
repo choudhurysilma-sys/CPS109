@@ -221,3 +221,15 @@ def seven_zero(n):
             if number % n == 0:
                 return number
     d += 1
+
+def can_balance(items):
+    for fulcrum in range(len(items)):
+        left = 0
+        right = 0
+        for i in range(fulcrum):
+            left += items[i] * (fulcrum - 1)
+        for i in range(fulcrum + 1, len(items)):
+            right += item[i] * (i-fulcrum)
+        if left == right: 
+            return fulcrum 
+    return -1
