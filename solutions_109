@@ -199,3 +199,11 @@ def winning_card(cards, trump = None):
                 highest_rank = ranks[rank]
                 winner = card
     return winner
+
+def knight_jump(knight, start, end):
+    offset = ()
+    for moves in range(len(start)):
+        offset = offset + (abs(start[moves]-end[moves]),)
+    if sorted(knight) == sorted(offset):
+            return True 
+    return False
