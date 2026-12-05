@@ -453,3 +453,27 @@ def multiply_and_sort(n, multiplier):
             largest = n
     return largest 
         
+def approval_voting(ballots):
+    approvals = []
+    for i in range(len(ballots[0])):
+        count = 0
+        for j in ballots:
+            if ballot[i] == 'Y':
+                count += 1
+        approvals.append(count)
+    return approvals.index(max(approvals))
+
+def is_organ_pipe(items):
+    pinnacle = max(items)
+    position = items.index(pinnacle)
+    if position == 0 or position == len(items) - 1:
+        return False
+    for i in range(position):
+        if items[i] >= items[i+1]:
+            return False
+    for i in range(position, len(items) - 1):
+        if items[i] <= items[i+1]:
+            return False
+    return True
+
+def
