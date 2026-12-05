@@ -528,3 +528,30 @@ def first_singleton(text):
             return char 
         else:
             return None
+
+def candy_split(candies):
+    rounds = 0
+    while len(set(candies)) > 1:
+        total = []
+        for candy in rang(len(candies)):
+            total1 = candies[i] // 2 + candies[candy - 1] // 2
+            if total1 % 2 == 1:
+                total1 += 1
+                total.append(total1)
+        candies = total
+        rounds = rounds + 1
+    return (rounds, candies[0])
+
+def powertrain(n):
+    count = 0 
+    while n>9:
+        n_str = str(n)
+        n_list = [int(num) for num in n_str]
+        m = 1
+        for i in range(0, len(n_list), 2):
+            m = m*n_list[i+1]
+        n = m
+        count +=1 
+    return count
+
+def 
