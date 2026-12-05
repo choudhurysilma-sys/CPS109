@@ -554,4 +554,13 @@ def powertrain(n):
         count +=1 
     return count
 
-def 
+def tr(text, ch_from, ch_to):
+    for char in text:
+        if char in ch_from:
+            new_str = new_str + ch_to[ch_from.index(char)]
+        else: new_str = new_str + char
+    return new_str
+
+def word_positions(sentence, word):
+    return [index for index, new_word in enumerate(sentence.split()) if new_word == word]
+    
