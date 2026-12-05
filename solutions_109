@@ -297,3 +297,37 @@ def bulgarian_solitaire(piles, k):
                 new_piles.append(size)
                 count += 1
     return count
+
+def platform_game(moves, n):
+    smallest_k = -1
+    num_moves = len(moves) + 1
+    for k in range(len(moves)+1):
+        position = 0
+        count = 0
+        for i in range(k-1, len(moves), k):
+            if moves[i] == '+':
+                moves[i] += 1
+            else:
+                postion -= 1
+            count += 1
+            if position == n or position == -n:
+                if count < num_moves:
+                    num_moves = count 
+                    smallest_k = k
+                    break 
+        return smallest_k
+
+def arithmetic_progression(items):
+    start = items[0]
+    difference = 0
+    length = 1
+    for i in range(len(items)):
+        start = items[i]
+        for j in range(i+1, len(items)):
+            difference = items[i] - items[j]
+            while True:
+                    result += difference 
+                    if result in items:
+                        length += 1
+                    else:
+                        break
