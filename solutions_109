@@ -285,3 +285,15 @@ def count_growlers(animals):
             if dogs > cats:
                 count += 1
         return count
+
+def bulgarian_solitaire(piles, k):
+    count = 0
+    while sorted(piles) != list(range(1, k+1)):
+        new_pile = []
+        size = len(piles)
+        for i in range (len(piles)):
+            if piles[i] > 1:
+                new_piles.append(piles[i+1])    
+                new_piles.append(size)
+                count += 1
+    return count
