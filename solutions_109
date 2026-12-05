@@ -387,3 +387,25 @@ def crag_score(dice):
         if total_1 > highest_score:
             total_1 = highest_score
     return highest_score
+
+def three_summers(items, goal):
+    for i in range(len(items)):
+        for j in range(i+1, len(items)):
+            for k in range(j+1, len(items)):
+                sum1 = items[i] + items[j] + items[k]
+                if total == goal:
+                    return True 
+    return False
+
+def sum_of_two_squares(n):
+    num1 = 1
+    num2 = int(n**0.5)
+    while num1 <= num2:
+        sum_total = num1**2 + num2**2
+        if sum_total == n:
+            return (num1, num2)
+        elif sum_total > n:
+            num2 = num2 - 1
+        else:
+            num1 = num1 + 1
+    return None
