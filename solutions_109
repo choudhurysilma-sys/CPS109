@@ -260,3 +260,28 @@ def group_and_skip(n, out, ins):
     groups = n // out
     n = groups * ins
     return result
+
+def pyramid_blocks (n,m,h):
+    total = 0
+    total = h*n*m
+    total += (n+m)*h*(h-1)//2
+    total += h*(h-1)*(2*h - 1) // 6
+    return total
+
+def count_growlers(animals):
+    count = 0
+    for animals in range(len(animals)):
+        dogs = 0
+        cats = 0
+        if animals[animal] == 'cat' or animals == 'dog':
+            direction = animals[animal]
+        else:
+            direction = animals[animal+1:]
+        for animal in direction:
+            if animal == 'dog' or animal =='god':
+                dogs += 1
+            else:
+                cats += 1
+            if dogs > cats:
+                count += 1
+        return count
