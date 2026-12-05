@@ -438,3 +438,18 @@ def expand_intervals(intervalls):
             result.append(int(item))
     return result
     
+def multiply_and_sort(n, multiplier):
+    largest = 0
+    previous = []
+    while n not in previous:
+        previous.append(n)
+        n = n*multiplier 
+        numbers = []
+        for numbers in str(n):
+            numbers.append(int(numbers))
+        numbers.sort()
+        n = int(''.join(str(number) for number in numbers))
+        if n > largest:
+            largest = n
+    return largest 
+        
