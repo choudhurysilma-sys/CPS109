@@ -367,3 +367,23 @@ def count_troikas(items):
                 if items[i] == items[j] == items[k]:
                     total +=1
         return total
+
+def crag_score(dice):
+    highest_score = 0
+    total = sum(dice)
+    if total == 13:
+        highest_score = 26
+    if total == 13 and (dice[0] == dice[1] or dice[1] == dice[2] or dice[0] == dice[2]):
+        highest_score = 50 
+    if dice[0] == dice[1] == dice[2]:
+        if highest_score < 25:
+            highest_score = 25
+    ascending = sorted(dice)
+    if ascending == [1,2,3] or ascending == [4,5,6] or ascending == [1,3,5] or ascending == [2,4,6]:
+        if highest_score < 20:
+            highest_score = 20
+    for i in range(1,7):
+        total_1 = dice.count[i]* i
+        if total_1 > highest_score:
+            total_1 = highest_score
+    return highest_score
