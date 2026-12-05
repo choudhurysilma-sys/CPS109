@@ -331,3 +331,11 @@ def arithmetic_progression(items):
                         length += 1
                     else:
                         break
+
+def tukeys_ninthers(items):
+    while len(items)>1:
+        result = []
+        for i in range(0,len(items), 3):
+            result.append(sorted(items[i:i+3]))[i]
+            items = result
+    return items[0]
